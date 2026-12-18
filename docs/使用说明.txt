@@ -1,0 +1,38 @@
+DotAbyss Offline Lite 1.0 RC1　｜　Windows 10/11 x64　｜　非官方本地工具
+
+请先阅读：本包不包含游戏、存档或账号。仅供有权使用该游戏的成年用户，在自己的 Windows 电脑使用自己正式下载的资源。遵守游戏条款及所在地规定。不要发给别人已安装的目录，不要提交游戏文件或运行日志到公开仓库。首次安装及首次启动需要联网。安装器未签名，未在其他电脑上做过首次进游戏验证。
+
+一、准备
+1. 通过 DMM 安装 Windows 版 ドットアビスX，在同一 Windows 用户下完成游戏内资源下载。确保已经进过游戏，然后完全退出游戏。
+2. 将 ZIP 全部解压到不在 DMM 游戏目录内的普通可写文件夹，例如 D:\Games\DotAbyssLite。不要在压缩包内运行，不建议长路径、云盘、管理员目录或网络共享。预留至少 13 GB，实际按本机游戏资源总量加 2 GiB 计算。不需要另装 Python、编译器或输入任何密钥。
+3. 阅读 Runtime\NOTICE.txt、Runtime\LICENSE.txt 及附带的第三方许可，尤其是 Windows 运行库附加条款。不同意请勿安装或转发。
+
+二、首次安装
+双击 DotAbyssLite.exe → 选择目录 → 选择包含 ドットアビスX.exe、GameAssembly.dll 和 ドットアビスX_Data 的官方根目录（不要选 Data 子目录）→ 创建离线客户端。
+安装器会联网下载下列三个固定版本的组件，校验 SHA-256，在本机复制一份游戏到管理器旁的 Client，并从本机缓存生成索引、普通封面及原生酒馆预览图。首次安装可能需要几分钟，请勿强制退出。运行库使用 Windows .NET Framework 4.8；系统若缺少中文字体，部分文字可能无法正确显示。
+
+三、启动与快捷键
+管理器「启动游戏」只打开独立副本，正式服仍从 DMM 启动。首次启动 BepInEx 会自动获取必要的 Unity 依赖并生成代理，准备好后由本地编译器构建两个插件。等待数分钟；若首次未出现列表，请正常退出后重新启动一次，查看 Data\build.log 和 Client\BepInEx\LogOutput.log。无需点击 Game Start，标题停在加载时也可以试 F7。
+F7 剧情列表；F8 跳过本段；F10 切换 Live2D 显示选项，默认关闭。插件依据已验证的客户端构建，不含额外汉化缓存，新增条目可能显示日文。不要同时运行两个客户端；游戏自身的 Unity 设置、日志和部分本地数据仍可能共用。离线版不是完整的游戏服务器，也不承诺游戏进程完全不联网。
+
+四、同步与卸载
+先在 DMM 完成新资源下载并退出，再在管理器中选「同步最新资源」。只增加缺少的资源包，更新本地索引和图片；替换的索引等文件会留在 Data\Backups。不会保留第二套完整离线客户端。版本指纹不匹配时会停止，请等新版，不要手动混用。检查完整性会核对核心文件、已生成插件、索引及图片，不代表每一段都能播放。
+如果不再使用，请确认关闭游戏并先保留自己需要的文件，仅移除独立 Lite 目录。不要删除 DMM 客户端或共享 LocalLow 目录。不要单独移动 EXE。分享时只发原始 ZIP。
+
+五、网络排错、来源与许可
+本工具不代表游戏官方或以下开源项目。使用了 Luo-Lio/dotabyss 的本地构建方式，首次安装从作者发布标签提取所需工具和源码，并应用本地差异；显示选项参考 https://github.com/s88037zz/AbyssMod/blob/master/AbyssMod/Patches/EnhancePatch.cs 。未打包上游完整插件、第三方游戏资源或开发者的客户端数据。许可取决于各上游项目，不因可下载而自动取得再分发权。
+下载失败时可从以下原始地址手动下载，原样放入解压目录下的 Data 子目录，按下列英文文件名保存后重试。不要解压或替换为其他版本。哈希不符将拒绝使用。首次启动框架仍可能需要网络。
+
+source.zip　Luo-Lio/dotabyss 20261012
+https://codeload.github.com/Luo-Lio/dotabyss/zip/refs/tags/20261012
+SHA256 1a3e9788ecbb2c3797b6d3eb284e0c92b3bd1800d8883e694c01a119e6f5c3a4
+
+bep.zip　BepInEx Unity IL2CPP win-x64 6.0.0-be.793
+https://builds.bepinex.dev/projects/bepinex_be/793/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.793%2Bdbc82f0.zip
+SHA256 5b63d7d0e92a2448ccd13b738ff95ff1cc1026c6d718555d4df8e6c824953ac4
+
+compiler.zip　Microsoft.Net.Compilers.Toolset 4.8.0
+https://api.nuget.org/v3-flatcontainer/microsoft.net.compilers.toolset/4.8.0/microsoft.net.compilers.toolset.4.8.0.nupkg
+SHA256 37333f4f1e2ce55e621355d6da651dc23d4cb5f94a8f76b9478816e87f110ad9
+
+排错只分享必要错误行，请遮挡本机路径、账号信息与令牌。安装器错误记录：Data\error.log。

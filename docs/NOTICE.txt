@@ -1,0 +1,13 @@
+DotAbyss Lite / offline resource-reader runtime for Windows x64
+
+Before using or redistributing the Windows binaries you must agree to the conditions in LICENSE.txt, particularly Additional Conditions for this Windows binary build (lines 283-320). Keep all copyright and licensing notices with this runtime. No endorsement by Microsoft, Python Software Foundation, or any other third party is implied. Refer to the notices in Lib/site-packages/*dist-info and their subdirectories as well.
+
+使用或分发本 Windows x64 运行库前，请确认并遵守 LICENSE.txt，特别是第 283–320 行关于 Windows 构建中 Microsoft 可分发代码的附加条款。不得修改微软的权利声明、暗示微软背书、将微软可分发代码用于非微软平台或恶意、欺骗性及非法程序。继续分发时须向下游提供相应限制并要求接受。不能同意这些条件时请勿使用或转发本运行库。
+
+CPython 3.12.10: https://www.python.org/downloads/release/python-31210/
+Stock PSF embedded AMD64 binaries, with interpreter catalog, GUI executable and unused extensions omitted. The stock embedded bytecode archive was replaced with matching Python 3.12.10 source modules from the PSF source tarball; development modules omitted. No pip or Python installation needed.
+
+Bundled dependencies: UnityPy 1.25.2 (MIT; AudioClipConverter changed to defer the optional FMOD import until requested), Pillow 13.0.0 (MIT-CMU and bundled codec licenses), msgpack 1.2.4 (see COPYING), lz4 4.4.5 (BSD), attrs 26.1.0 (MIT), archspec 0.2.9 (Apache-2.0 OR MIT), astc-encoder-py 0.1.12 (MIT), brotli 1.2.1 (MIT), etcpak 0.9.15 (MIT), texture2ddecoder 1.0.6 (MIT), fsspec 2026.9.0 (BSD). Auxiliary pip metadata, build artifacts and tests omitted. No FMOD, pyfmodex or fmod_toolkit included. Audio transcoding requiring FMOD is not supported. This runtime is not used for in-game audio playback.
+
+This software is based in part on the work of the Independent JPEG Group.
+Portions of this software are copyright © The FreeType Project (https://freetype.org/). All rights reserved. The FreeType Team's software is used under the FreeType License. See the bundled Pillow license for details and third-party codec attributions.
