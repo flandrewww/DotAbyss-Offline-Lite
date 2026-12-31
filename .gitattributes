@@ -1,0 +1,10 @@
+# Preserve the exact release input bytes across Windows and Unix checkouts.
+* -text
+*.ico binary
+*.png binary
+*.md text eol=lf
+SHA256SUMS.txt text eol=lf
+*.cs whitespace=cr-at-eol
+*.py whitespace=cr-at-eol
+*.json whitespace=cr-at-eol
+*.txt whitespace=cr-at-eol

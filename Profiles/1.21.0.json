@@ -1,0 +1,68 @@
+{
+  "version": "1.21.0",
+  "status": "local-preview",
+  "body": {
+    "ドットアビスX.exe": "64f638208edf1d9718bed66ea05bb55f1ec1ae5ec4f488585f29adb132f163e7",
+    "GameAssembly.dll": "f758156379021cddce2115389dfdb542d97b876d18df950b3c941bbd12beeb00",
+    "UnityPlayer.dll": "d935627d3ac843293f1c51ee9d85538191f0cb98def4271c1a29302b52a021d4",
+    "ドットアビスX_Data/il2cpp_data/Metadata/global-metadata.dat": "3d2f565d4ee16f0aab3993062bee26939aeaec96de31144fdd50317e3164bd44"
+  },
+  "interop": {
+    "Project.dll": "cedbe7fb7ea55b80bb872973afac575c254271972ccae074a9c7908c1fff3e0f",
+    "assembly-hash.txt": "d448b957942856bc3c11db851dc19883a3a8603d65a3bc07b04a88a88207da0a"
+  },
+  "catalog": {
+    "size": 17360263,
+    "bin": "7ec7df17fc156bfd8510d95e340e932b009d682e80cca6fdcb3bea30aa005cfa",
+    "pair": "dab5badcc050e3baa2c086257d24c584e08a0b5c1087c446d266233e2d320c0e",
+    "probes": [
+      "94a7fd5cf564b713babe900e3060c904/463b71b4d6a44ea72ceb055f4aba4a9c",
+      "36691867d39b591f1e829393422e09f0/10a22cca0a7dd9f83f1512684d87a95e",
+      "a80aca105488c56d673aaec8eabef11d/a72b5036805f12e1db8c957acb4b1852",
+      "b26d50223b546a60168ab84c195ee7ac/a2185862f89870df3bd916c63d8cc73c"
+    ]
+  },
+  "masters": {
+    "c1b77ce0e529127d8e0702ae14957652.dat": "2302743a824255760c6082aac59cf26d536d8bcec575311ab8b92c72e8c0916b",
+    "e09e6948faf97dadd7376818e2b4f2e6.dat": "bc53dcadcbb3b92888358becbe0ce3516aca5d9b3554359b0aa4bead93fd90e6",
+    "7cf1bed8d37bb94aba1496268651f84c.dat": "8984a36fcef74f4fe0babe3fe5414a2c82cf04ae9875c959e1e8fa9f8751131f"
+  },
+  "modes": {
+    "story": {
+      "plugins": {
+        "StoryViewer": "0.7.38",
+        "MosaicTest": "0.2.0"
+      },
+      "catalog": "catalog_story_1210.bin",
+      "master": false
+    },
+    "gacha": {
+      "plugins": {
+        "GachaSimulator": "0.4.2"
+      },
+      "catalog": "catalog_gacha_1210.bin",
+      "master": true
+    },
+    "battle": {
+      "plugins": {
+        "StoryViewer": "0.7.35",
+        "BattlePractice": "0.6.5"
+      },
+      "catalog": "catalog_1.bin",
+      "master": true
+    }
+  },
+  "catalogVariants": [
+    {
+      "size": 17360848,
+      "bin": "276202544a123a9793e0b1915c1ce5e991a044a72a1595ffe784c7de0408dc53",
+      "pair": "ee8015b7cc025620e595280d2cfb7c9dc6a36c05310e3fb8776ec02513f5d3ec",
+      "probes": [
+        "94a7fd5cf564b713babe900e3060c904/82749c33cc0883c0e23149865e70ccdb",
+        "36691867d39b591f1e829393422e09f0/c9bae21013e86c11066f046d89544b6d",
+        "a80aca105488c56d673aaec8eabef11d/698b4b474241f45566c00fac222bc12e",
+        "b26d50223b546a60168ab84c195ee7ac/5f061391c5b456a3a307ad7c12ba1977"
+      ]
+    }
+  ]
+}

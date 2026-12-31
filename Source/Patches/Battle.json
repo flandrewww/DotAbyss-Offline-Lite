@@ -1,0 +1,1077 @@
+{
+  "Battle/StoryViewer/AssetBootstrap.cs": {
+    "sha": "60ccd9784af3b790304aa9d4801af7632a9f3b9750996392db1091b8c8f5206e",
+    "changes": [
+      [
+        32,
+        33,
+        [
+          "    private const string LocalAssetBase = \"http://localhost:18923\";\n"
+        ]
+      ],
+      [
+        80,
+        81,
+        [
+          "        if (!_wanted && !BattleProbe.Practice && UnityEngine.Time.realtimeSinceStartup > 25f)\n"
+        ]
+      ],
+      [
+        106,
+        106,
+        [
+          "        // 两个异步阶段分别计时。游戏失焦后恢复时，先接受已经完成的操作。\n",
+          "        if ((_state == 1 || _state == 2) && !IsDone(_op))\n",
+          "        {\n",
+          "            if (now - _stepAt > 30f)\n",
+          "            {\n",
+          "                Plugin.Logger?.LogError($\"[资源自举] 阶段 {_state} 等待超过 30 秒，请检查本地服务和 catalog\");\n",
+          "                _state = 4;\n",
+          "            }\n",
+          "            return;\n",
+          "        }\n",
+          "\n"
+        ]
+      ],
+      [
+        108,
+        110,
+        []
+      ],
+      [
+        141,
+        142,
+        [
+          "        if (_state == 2)\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/InputGuard.cs": {
+    "sha": "c3512584d0a590feb8e409c9771b84efbb37136ae11c682691443e710586438a",
+    "changes": []
+  },
+  "Battle/StoryViewer/NovelPlayer.cs": {
+    "sha": "32efc5d4b7ce23376c01b29ab0d166ee490b751efce5bfe693a63cce091be8c5",
+    "changes": []
+  },
+  "Battle/StoryViewer/OfflineApiServer.cs": {
+    "sha": "6b9fd2149201fe6418bad4f24dc9c27881a17288505c86f2813b99a6fd5f8e55",
+    "changes": [
+      [
+        106,
+        107,
+        [
+          "            // Unity 在部分代理环境下会把数字回环地址交给代理，监听仍限 IPv4 回环。\n",
+          "            _baseUrl = $\"http://localhost:{Port}/\";\n"
+        ]
+      ],
+      [
+        444,
+        445,
+        [
+          "            string root = Path.Combine(Environment.GetEnvironmentVariable(\"DOTABYSS_LITE_READ_DATA\") ?? Application.dataPath, \"Caches\");\n"
+        ]
+      ],
+      [
+        603,
+        603,
+        [
+          "        // 离线登录链：固定本地玩家身份与空条款版本表，避免原生界面初始化读取 null 数组。\n",
+          "        // 这些值仅用于本机 127.0.0.1 假服务器，与官方账号和线上数据无关。\n",
+          "        if (cleanPath.Equals(\"login\", StringComparison.OrdinalIgnoreCase))\n",
+          "            return \"{\\\"user_id\\\":100001,\\\"token\\\":\\\"offline-session-token\\\",\\\"token_status\\\":0,\" +\n",
+          "                   \"\\\"uuid\\\":\\\"offline-uuid-0001\\\",\\\"ban_warning\\\":null}\";\n",
+          "        if (cleanPath == \"terms/fetch\")\n",
+          "            return \"{\\\"s_terms_versions\\\":[]}\";\n",
+          "        if (cleanPath.EndsWith(\"terms/fetch-agreements\", StringComparison.OrdinalIgnoreCase))\n",
+          "            return \"{\\\"t_terms_agreements\\\":[]}\";\n"
+        ]
+      ],
+      [
+        952,
+        954,
+        [
+          "          .Append(method).Append(' ').Append(path.Split('?')[0]).Append(\" → \").Append(source);\n",
+          "        foreach (var key in new[] { \"X-Content-Type\", \"Content-Type\", \"Accept\" })\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/OfflineUserName.cs": {
+    "sha": "f63ce9ed18340c478bd000d77fb5cad99c9607d7c00739107218d72e4991e563",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/AssetOfflinePatch.cs": {
+    "sha": "f388cc323bf91a1e6c7705e0e213932a630668e631b1a3ecbb8f50b9f892217f",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/AsyncTracePatch.cs": {
+    "sha": "564981867e2136331d84cbe54ce6415257adbdbef9e531044c1d90c73960b651",
+    "changes": [
+      [
+        325,
+        326,
+        [
+          "[HarmonyPatch(typeof(TopView._InitializeAsync_d__48), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        332,
+        333,
+        [
+          "    private static void Before(TopView._InitializeAsync_d__48 __instance) =>\n"
+        ]
+      ],
+      [
+        336,
+        337,
+        [
+          "    private static void After(TopView._InitializeAsync_d__48 __instance) =>\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/Patches/AsyncTracePatch2.cs": {
+    "sha": "a0fb2da9af099d655c6f5446e49f01b46ee75198027a08462041bb1de97ac2ec",
+    "changes": [
+      [
+        140,
+        156,
+        []
+      ],
+      [
+        157,
+        158,
+        [
+          "[HarmonyPatch(typeof(TopScene._TryShowTermsAgreementPopupAsync_d__34), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        164,
+        165,
+        [
+          "    private static void Before(TopScene._TryShowTermsAgreementPopupAsync_d__34 __instance) =>\n"
+        ]
+      ],
+      [
+        168,
+        169,
+        [
+          "    private static void After(TopScene._TryShowTermsAgreementPopupAsync_d__34 __instance) =>\n"
+        ]
+      ],
+      [
+        173,
+        174,
+        [
+          "[HarmonyPatch(typeof(TopScene._ShowTermsAgreePopupForExistingUser_d__35), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        180,
+        181,
+        [
+          "    private static void Before(TopScene._ShowTermsAgreePopupForExistingUser_d__35 __instance) =>\n"
+        ]
+      ],
+      [
+        184,
+        185,
+        [
+          "    private static void After(TopScene._ShowTermsAgreePopupForExistingUser_d__35 __instance) =>\n"
+        ]
+      ],
+      [
+        189,
+        190,
+        [
+          "[HarmonyPatch(typeof(TopScene._OpenUpdateNamePopupAsync_d__37), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        196,
+        197,
+        [
+          "    private static void Before(TopScene._OpenUpdateNamePopupAsync_d__37 __instance) =>\n"
+        ]
+      ],
+      [
+        200,
+        201,
+        [
+          "    private static void After(TopScene._OpenUpdateNamePopupAsync_d__37 __instance) =>\n"
+        ]
+      ],
+      [
+        205,
+        206,
+        [
+          "[HarmonyPatch(typeof(TopScene._UpdateNameAsync_d__38), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        212,
+        213,
+        [
+          "    private static void Before(TopScene._UpdateNameAsync_d__38 __instance) =>\n"
+        ]
+      ],
+      [
+        216,
+        217,
+        [
+          "    private static void After(TopScene._UpdateNameAsync_d__38 __instance) =>\n"
+        ]
+      ],
+      [
+        221,
+        222,
+        [
+          "[HarmonyPatch(typeof(TopScene._OnShowHintBoxPopupAsync_d__39), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        228,
+        229,
+        [
+          "    private static void Before(TopScene._OnShowHintBoxPopupAsync_d__39 __instance) =>\n"
+        ]
+      ],
+      [
+        232,
+        233,
+        [
+          "    private static void After(TopScene._OnShowHintBoxPopupAsync_d__39 __instance) =>\n"
+        ]
+      ],
+      [
+        237,
+        238,
+        [
+          "[HarmonyPatch(typeof(TopScene._LoadTitleBGScheduleAsync_d__40), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        244,
+        245,
+        [
+          "    private static void Before(TopScene._LoadTitleBGScheduleAsync_d__40 __instance) =>\n"
+        ]
+      ],
+      [
+        248,
+        249,
+        [
+          "    private static void After(TopScene._LoadTitleBGScheduleAsync_d__40 __instance) =>\n"
+        ]
+      ],
+      [
+        253,
+        254,
+        [
+          "[HarmonyPatch(typeof(TopView._LoadBackgroundImageAsync_d__49), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        260,
+        261,
+        [
+          "    private static void Before(TopView._LoadBackgroundImageAsync_d__49 __instance) =>\n"
+        ]
+      ],
+      [
+        264,
+        265,
+        [
+          "    private static void After(TopView._LoadBackgroundImageAsync_d__49 __instance) =>\n"
+        ]
+      ],
+      [
+        269,
+        270,
+        [
+          "[HarmonyPatch(typeof(TopView._CheckMovieLoop_d__50), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        276,
+        277,
+        [
+          "    private static void Before(TopView._CheckMovieLoop_d__50 __instance) =>\n"
+        ]
+      ],
+      [
+        280,
+        281,
+        [
+          "    private static void After(TopView._CheckMovieLoop_d__50 __instance) =>\n"
+        ]
+      ],
+      [
+        285,
+        286,
+        [
+          "[HarmonyPatch(typeof(TopView._WaitUntilPopupClosedAsync_d__51), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        292,
+        293,
+        [
+          "    private static void Before(TopView._WaitUntilPopupClosedAsync_d__51 __instance) =>\n"
+        ]
+      ],
+      [
+        296,
+        297,
+        [
+          "    private static void After(TopView._WaitUntilPopupClosedAsync_d__51 __instance) =>\n"
+        ]
+      ],
+      [
+        301,
+        302,
+        [
+          "[HarmonyPatch(typeof(TopView._WaitWithPopupCheckAsync_d__52), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        308,
+        309,
+        [
+          "    private static void Before(TopView._WaitWithPopupCheckAsync_d__52 __instance) =>\n"
+        ]
+      ],
+      [
+        312,
+        313,
+        [
+          "    private static void After(TopView._WaitWithPopupCheckAsync_d__52 __instance) =>\n"
+        ]
+      ],
+      [
+        317,
+        318,
+        [
+          "[HarmonyPatch(typeof(TopView._LoadMovieAsync_d__55), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        324,
+        325,
+        [
+          "    private static void Before(TopView._LoadMovieAsync_d__55 __instance) =>\n"
+        ]
+      ],
+      [
+        328,
+        329,
+        [
+          "    private static void After(TopView._LoadMovieAsync_d__55 __instance) =>\n"
+        ]
+      ],
+      [
+        333,
+        334,
+        [
+          "[HarmonyPatch(typeof(TopView._PlayInAsync_d__57), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        340,
+        341,
+        [
+          "    private static void Before(TopView._PlayInAsync_d__57 __instance) =>\n"
+        ]
+      ],
+      [
+        344,
+        345,
+        [
+          "    private static void After(TopView._PlayInAsync_d__57 __instance) =>\n"
+        ]
+      ],
+      [
+        349,
+        350,
+        [
+          "[HarmonyPatch(typeof(TopView._PlayInFromPrologueAsync_d__58), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        356,
+        357,
+        [
+          "    private static void Before(TopView._PlayInFromPrologueAsync_d__58 __instance) =>\n"
+        ]
+      ],
+      [
+        360,
+        361,
+        [
+          "    private static void After(TopView._PlayInFromPrologueAsync_d__58 __instance) =>\n"
+        ]
+      ],
+      [
+        365,
+        366,
+        [
+          "[HarmonyPatch(typeof(TopView._OpenSoundOptionPopupAsync_d__59), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        372,
+        373,
+        [
+          "    private static void Before(TopView._OpenSoundOptionPopupAsync_d__59 __instance) =>\n"
+        ]
+      ],
+      [
+        376,
+        377,
+        [
+          "    private static void After(TopView._OpenSoundOptionPopupAsync_d__59 __instance) =>\n"
+        ]
+      ],
+      [
+        381,
+        382,
+        [
+          "[HarmonyPatch(typeof(TopView._OpenOptionPopupAsync_d__60), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        388,
+        389,
+        [
+          "    private static void Before(TopView._OpenOptionPopupAsync_d__60 __instance) =>\n"
+        ]
+      ],
+      [
+        392,
+        393,
+        [
+          "    private static void After(TopView._OpenOptionPopupAsync_d__60 __instance) =>\n"
+        ]
+      ],
+      [
+        397,
+        398,
+        [
+          "[HarmonyPatch(typeof(TopView._ShowTitleAsync_d__61), \"MoveNext\")]\n"
+        ]
+      ],
+      [
+        404,
+        405,
+        [
+          "    private static void Before(TopView._ShowTitleAsync_d__61 __instance) =>\n"
+        ]
+      ],
+      [
+        408,
+        409,
+        [
+          "    private static void After(TopView._ShowTitleAsync_d__61 __instance) =>\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/Patches/DmmBootDiagPatch.cs": {
+    "sha": "229e0d1648ef46d8b0ff1e701cf4c11bace81f8f6f71e9470c67ed3582bfc034",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/DmmBypassPatch.cs": {
+    "sha": "d5b9c681dc0d86961afbd80fed087b95ee098034dfd896c970e76936aea0b228",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/EngineBootGuardPatch.cs": {
+    "sha": "b4c3470e0593219017a6fa3b722a12c19e5df25bd4c2290cd5b2306fff6d53a3",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/GameInputBlockPatch.cs": {
+    "sha": "b7e2e2aaefa27976ddbd09cbab47352f0f53c0c192b8c0e309684041740655ca",
+    "changes": [
+      [
+        38,
+        41,
+        [
+          "        if (InputGuard.BlocksGame)\n",
+          "            __1.Clear();\n",
+          "        else if (BattleProbe.Enabled)\n",
+          "            BattleLoadingGuard.Filter(__1);\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/Patches/HideFeaturesPatch.cs": {
+    "sha": "d5ec15638d708ab87f2dde65767e035a90a4e0c7f0d49e117c795c32af4a3a34",
+    "changes": [
+      [
+        76,
+        77,
+        [
+          "    [HarmonyPatch(typeof(ButtonViewController), nameof(ButtonViewController.InitializeWithUpdateAsync))]\n"
+        ]
+      ],
+      [
+        81,
+        82,
+        [
+          "    [HarmonyPatch(typeof(ButtonViewController), nameof(ButtonViewController.UpdateViewAsync))]\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/Patches/NovelDownloadPopupPatch.cs": {
+    "sha": "bd024a8a6624e81aeca23160458d42f43777d3c2047b3f6e6d7ba572f24c4e75",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/NovelSkipPatch.cs": {
+    "sha": "89a8165ce3a0ac0ffa0e455aadb5e155380175be01dcbe5ec214a6539b198c59",
+    "changes": [
+      [
+        49,
+        49,
+        [
+          "            if (Plugin.OfflineApi.Value && csv != null && csv.Contains(\"<user>\"))\n",
+          "            {\n",
+          "                csv = csv.Replace(\"<user>\", OfflineUserName.Fallback);\n",
+          "                Plugin.Logger.LogInfo(\"[离线对白] 已预填玩家称呼\");\n",
+          "            }\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/Patches/NullByteGuardPatch.cs": {
+    "sha": "9b0d5c18523eb1c69b3c06b9ca6ad1131e2c16d6dffeed805007b19b028c9019",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/NullByteGuardTargets.cs": {
+    "sha": "bcb4c4c3360329ecfab11c95b053ea54ff667553d9181fce51d00f6a431913d9",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/OfflineNovelUserNamePatch.cs": {
+    "sha": "46c5ed5eef822ebb976379156ba10c1d5b79d89ff474233f4a6aa807fba92189",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/OfflinePatch.cs": {
+    "sha": "20c23720133a0b15b8c7892e6fb169412b16dbb481c6e4873829ac8c07358de7",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/PatchManager.cs": {
+    "sha": "5e06fff98e4ca77935ba73aa48999eee907dd16b311b740651805f9277985af8",
+    "changes": []
+  },
+  "Battle/StoryViewer/Patches/StartupDiagPatch.cs": {
+    "sha": "cc6dfe323d66498e577e659d1c286fef9fc52d1eec74bbea44beded9df1a04c1",
+    "changes": [
+      [
+        358,
+        372,
+        []
+      ]
+    ]
+  },
+  "Battle/StoryViewer/Patches/TutorialGatePatch.cs": {
+    "sha": "024b8fdc8a922fbcadada02e1e509216507cf46ae497cc6bb6155cd9bbdc5bae",
+    "changes": [
+      [
+        36,
+        36,
+        [
+          "        return false;\n",
+          "    }\n",
+          "}\n",
+          "\n",
+          "/// <summary>\n",
+          "/// GetPrologueState 直接调用点（如 ExplorationTutorial.CheckAndRunBattleTutorial）不会经过上面的属性 getter。\n",
+          "/// 原生状态来自服务器；离线/直入战斗时 TutorialManager 状态为空会抛 NRE。统一返回 Completed。\n",
+          "/// </summary>\n",
+          "[HarmonyPatch]\n",
+          "internal static class TutorialGate_GetPrologueState\n",
+          "{\n",
+          "    public static bool Enabled => Plugin.SkipTutorial.Value;\n",
+          "\n",
+          "    [HarmonyTargetMethod]\n",
+          "    private static MethodBase Target() => AccessTools.Method(typeof(TutorialManager), nameof(TutorialManager.GetPrologueState));\n",
+          "\n",
+          "    [HarmonyPrefix]\n",
+          "    private static bool Prefix(ref Project.PrologueTutorialState __result)\n",
+          "    {\n",
+          "        __result = Project.PrologueTutorialState.Completed;\n",
+          "        PatchLog.Once(\"教学门禁: GetPrologueState → Completed\");\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/Patches/UnlockPatch.cs": {
+    "sha": "391e172c1bc42168f5dd9729bf0adc0e731f8770079a119ba477520f61a9a46e",
+    "changes": [
+      [
+        6,
+        6,
+        [
+          "\n",
+          "// IL2CPP 会让不同类型共用同一段原生代码。本版的 IsOpen 与战斗暂停、技能和\n",
+          "// 宝石等 getter 共址。战斗直入必须在安装前排除剧情补丁，不能在前缀内再判断。\n"
+        ]
+      ],
+      [
+        25,
+        26,
+        [
+          "    public static bool Enabled => !BattleProbe.Enabled && Plugin.UnlockMainStory.Value;\n"
+        ]
+      ],
+      [
+        53,
+        54,
+        [
+          "    public static bool Enabled => !BattleProbe.Enabled && Plugin.UnlockEventStory.Value;\n"
+        ]
+      ],
+      [
+        74,
+        75,
+        [
+          "    public static bool Enabled => !BattleProbe.Enabled && Plugin.UnlockCharacterStory.Value;\n"
+        ]
+      ],
+      [
+        84,
+        85,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c), \"_UpdateView_b__105_5\")]\n"
+        ]
+      ],
+      [
+        89,
+        90,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c), \"_UpdateR18StoryLists_b__107_1\")]\n"
+        ]
+      ],
+      [
+        94,
+        95,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c), \"_UpdateR18StoryLists_b__107_2\")]\n"
+        ]
+      ],
+      [
+        99,
+        100,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c), \"_UpdateR18StoryLists_b__107_3\")]\n"
+        ]
+      ],
+      [
+        104,
+        105,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c), \"_UpdateR18StoryLists_b__107_4\")]\n"
+        ]
+      ],
+      [
+        109,
+        110,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c), \"_UpdateR18StoryLists_b__107_5\")]\n"
+        ]
+      ],
+      [
+        114,
+        115,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c), \"_UpdateR18StoryLists_b__107_6\")]\n"
+        ]
+      ],
+      [
+        119,
+        120,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c__DisplayClass105_0), \"_UpdateView_b__1\")]\n"
+        ]
+      ],
+      [
+        124,
+        125,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c__DisplayClass105_0), \"_UpdateView_b__2\")]\n"
+        ]
+      ],
+      [
+        129,
+        130,
+        [
+          "    [HarmonyPatch(typeof(SubService.__c__DisplayClass105_0), \"_UpdateView_b__4\")]\n"
+        ]
+      ]
+    ]
+  },
+  "Battle/StoryViewer/Patches/WebRequestDiagPatch.cs": {
+    "sha": "f035e420ee0c0ddb959882a0bab002451be9b194f5ecead11c204efd54f27df0",
+    "changes": []
+  },
+  "Battle/StoryViewer/Plugin.cs": {
+    "sha": "2a05eb0928b17d1268d8a86020302022f13d02c6408da69def57f103db7ec459",
+    "changes": [
+      [
+        22,
+        23,
+        [
+          "    public const string Version = \"0.7.35.0\";\n"
+        ]
+      ],
+      [
+        93,
+        99,
+        []
+      ],
+      [
+        101,
+        104,
+        []
+      ],
+      [
+        189,
+        191,
+        [
+          "        // 1.20.1 的异步错误弹窗按值传参，interop 封送时可直接崩溃。保留原生弹窗。\n"
+        ]
+      ],
+      [
+        193,
+        195,
+        []
+      ],
+      [
+        197,
+        199,
+        []
+      ],
+      [
+        223,
+        224,
+        []
+      ],
+      [
+        247,
+        248,
+        [
+          "        Log.LogInfo(BattleProbe.Practice ? $\"StoryViewer {Version} 战斗分支已加载，按 F6 开关演练面板\" :\n",
+          "            $\"StoryViewer {Version} 加载完成:按 {ToggleKey.Value} 打开剧情列表,剧情中按 {SkipKey.Value} 跳到本段结尾\");\n"
+        ]
+      ],
+      [
+        374,
+        417,
+        []
+      ]
+    ]
+  },
+  "Battle/StoryViewer/PreviewCache.cs": {
+    "sha": "ce3d465505c19aec5f66949e10efcc0c9c9b0db6252602b21baec9b45414a2dd",
+    "changes": []
+  },
+  "Battle/StoryViewer/SkipPointInjector.cs": {
+    "sha": "757bf92688443660309ec52c7c39c2473af4d9b404609cc2241b3e98e5c12cdb",
+    "changes": []
+  },
+  "Battle/StoryViewer/StoryData.cs": {
+    "sha": "c644b018210a8c1770697d4e51bbeb5bec05a678724244fe9faede3b7992f7a3",
+    "changes": []
+  },
+  "Battle/StoryViewer/UiKit.cs": {
+    "sha": "d6ea6c576c0445756637f1ac269786a29c5cc3402cf113b2d65ad0dc9d8cce67",
+    "changes": []
+  },
+  "Battle/StoryViewer/ViewerBehaviour.cs": {
+    "sha": "0dc70aadc515c5ab5fd2fcf271efd1dfa6d435c8a520d0073bc700fe175c172d",
+    "changes": [
+      [
+        164,
+        164,
+        [
+          "    // 仅用于验证「标题阶段直接播剧情 -> 跳过 -> 返回 Home」的离线回归探针（环境变量启用）。\n",
+          "    private static readonly bool AutoReturnProbeOn =\n",
+          "        Environment.GetEnvironmentVariable(\"DOTABYSS_AUTORETURN\") == \"1\";\n",
+          "    private const string AutoReturnNovelId = \"hmr_11090100011\";\n",
+          "    private int _autoReturnPhase;\n",
+          "    private int _autoReturnSkips;\n",
+          "    private float _autoReturnNext;\n",
+          "    private float _autoReturnHomeAt;\n",
+          "    private int _autoReturnShotStage;\n"
+        ]
+      ],
+      [
+        253,
+        253,
+        [
+          "        if (BattleProbe.Practice) return;\n"
+        ]
+      ],
+      [
+        303,
+        303,
+        [
+          "        if (BattleProbe.Practice)\n",
+          "        {\n",
+          "            BattleProbe.Tick();\n",
+          "            AssetBootstrap.Tick();\n",
+          "            Safe(\"演练更新\", () => BattleProbe.PracticeUpdate?.Invoke());\n",
+          "            return;\n",
+          "        }\n",
+          "        if (AutoReturnProbeOn)\n",
+          "            AutoReturnTick();\n",
+          "        if (BattleProbe.Enabled)\n",
+          "            BattleProbe.Tick();\n",
+          "        if (_skipDialog)\n",
+          "        {\n",
+          "            if (ActiveSceneName() != \"Novel\" || Input.GetKeyDown(KeyCode.Escape)) EndDialog(false);\n",
+          "            else if (Input.GetKeyDown(SkipKey())) EndDialog(true);\n",
+          "            return;\n",
+          "        }\n"
+        ]
+      ],
+      [
+        394,
+        394,
+        [
+          "        if (scene == \"Novel\" && Plugin.OfflineApi.Value && Patches.SkipDisplay.Current != null)\n",
+          "            Safe(\"离线跳过绑定\", BindSkip);\n",
+          "        else if (scene == \"Title\" && _titleChecks++ < 30 && _titleChecks % 5 == 1)\n",
+          "            Safe(\"标题状态\", InspectTitle);\n",
+          "        if (_lastScene == \"Novel\" && scene != \"Novel\" && scene != \"\")\n",
+          "        {\n",
+          "            Safe(\"恢复跳过事件\", UnbindSkip);\n",
+          "            Patches.SkipDisplay.Current = null;\n",
+          "        }\n"
+        ]
+      ],
+      [
+        406,
+        406,
+        [
+          "    }\n",
+          "\n",
+          "    /// <summary>\n",
+          "    /// 自动回城探针：标题场景出现后不等开场动画，直接走 StoryViewer 的剧情播放 API 进入 Novel，\n",
+          "    /// 之后每 2.5 秒调用一次插件快捷键使用的同一 TriggerSkip，观察游戏是否自行切回 Home。\n",
+          "    /// 只由 DOTABYSS_AUTORETURN=1 启用，不参与正常启动与用户输入。\n",
+          "    /// </summary>\n",
+          "    private void AutoReturnTick()\n",
+          "    {\n",
+          "        try\n",
+          "        {\n",
+          "            float now = Time.realtimeSinceStartup;\n",
+          "            if (_autoReturnPhase == 0)\n",
+          "            {\n",
+          "                if (now < 4f)\n",
+          "                    return;\n",
+          "                string current = ActiveSceneName();\n",
+          "                if (current != \"Title\")\n",
+          "                    return;\n",
+          "                if (!_open)\n",
+          "                    Open(\"自动回城探针\");\n",
+          "                string error = NovelPlayer.Play(AutoReturnNovelId, false);\n",
+          "                Plugin.Logger?.LogInfo(\"[自动回城探针] 发起剧情 \" + AutoReturnNovelId + \" result=\" + (error ?? \"ok\"));\n",
+          "                if (error == null)\n",
+          "                    Close(\"自动回城探针\");\n",
+          "                _autoReturnPhase = 1;\n",
+          "                _autoReturnNext = now + 6f;\n",
+          "                return;\n",
+          "            }\n",
+          "            if (_autoReturnPhase == 2)\n",
+          "            {\n",
+          "                if (_open)\n",
+          "                    Close(\"自动回城探针\");\n",
+          "                float afterHome = now - _autoReturnHomeAt;\n",
+          "                int stage = afterHome >= 16f ? 3 : afterHome >= 8f ? 2 : afterHome >= 2f ? 1 : 0;\n",
+          "                if (stage > _autoReturnShotStage)\n",
+          "                {\n",
+          "                    _autoReturnShotStage = stage;\n",
+          "                    AutoReturnScreenshot(stage);\n",
+          "                }\n",
+          "                return;\n",
+          "            }\n",
+          "            if (_autoReturnPhase != 1)\n",
+          "                return;\n",
+          "            string scene = ActiveSceneName();\n",
+          "            if (scene == \"Home\")\n",
+          "            {\n",
+          "                _autoReturnPhase = 2;\n",
+          "                _autoReturnSkips = 0;\n",
+          "                _autoReturnHomeAt = now;\n",
+          "                Plugin.Logger?.LogInfo(\"[自动回城探针] 已进入 Home 场景\");\n",
+          "                return;\n",
+          "            }\n",
+          "            if (scene == \"Novel\" && now >= _autoReturnNext && _autoReturnSkips < 12)\n",
+          "            {\n",
+          "                _autoReturnSkips++;\n",
+          "                Plugin.Logger?.LogInfo(\"[自动回城探针] 第 \" + _autoReturnSkips + \" 次调用游戏跳过\");\n",
+          "                TriggerSkip();\n",
+          "                _autoReturnNext = now + 2.5f;\n",
+          "            }\n",
+          "        }\n",
+          "        catch (Exception e)\n",
+          "        {\n",
+          "            Plugin.Logger?.LogWarning(\"[自动回城探针] 异常: \" + e.GetType().Name + \": \" + e.Message);\n",
+          "        }\n",
+          "    }\n",
+          "\n",
+          "    /// <summary>自动回城探针的定时截图：Home 激活后约 2 / 8 / 16 秒各一张，用于区分场景已加载与画面已可见。</summary>\n",
+          "    private void AutoReturnScreenshot(int stage)\n",
+          "    {\n",
+          "        try\n",
+          "        {\n",
+          "            var tex = ScreenCapture.CaptureScreenshotAsTexture();\n",
+          "            if (tex == null)\n",
+          "                return;\n",
+          "            byte[] png = ImageConversion.EncodeToPNG(tex);\n",
+          "            UnityEngine.Object.Destroy(tex);\n",
+          "            string dir = System.IO.Path.Combine(BepInEx.Paths.PluginPath, \"StoryViewer\", \"shots\");\n",
+          "            System.IO.Directory.CreateDirectory(dir);\n",
+          "            string file = System.IO.Path.Combine(dir, \"auto-return-home-\" + stage + \".png\");\n",
+          "            System.IO.File.WriteAllBytes(file, png);\n",
+          "            Plugin.Logger?.LogInfo(\"[自动回城探针] 截图\" + stage + \"已保存: \" + file + \" bytes=\" + png.Length);\n",
+          "        }\n",
+          "        catch (Exception e)\n",
+          "        {\n",
+          "            Plugin.Logger?.LogWarning(\"[自动回城探针] 截图\" + stage + \"失败: \" + e.GetType().Name + \": \" + e.Message);\n",
+          "        }\n"
+        ]
+      ],
+      [
+        547,
+        548,
+        [
+          "    internal static Project.Novel.TopScene FindLiveTopScene()\n"
+        ]
+      ],
+      [
+        746,
+        746,
+        [
+          "            Patches.SkipDisplay.Current = e;\n",
+          "            Patches.SkipDisplay.Pending = false;\n"
+        ]
+      ],
+      [
+        972,
+        972,
+        [
+          "    private int _titleChecks;\n",
+          "    private bool _skipDialog;\n",
+          "    private Project.AppButton _boundButton;\n",
+          "    private UnityEngine.UI.Button.ButtonClickedEvent _originalClick, _localClick;\n",
+          "\n",
+          "    private void InspectTitle()\n",
+          "    {\n",
+          "        var views = Resources.FindObjectsOfTypeAll(Il2CppType.Of<Project.Title.TopView>());\n",
+          "        Plugin.Logger.LogInfo($\"[标题状态] t={Time.unscaledTime:F1} views={views.Length}\");\n",
+          "        foreach (var obj in views)\n",
+          "        {\n",
+          "            var view = obj.TryCast<Project.Title.TopView>();\n",
+          "            if (view == null || !view.gameObject.activeInHierarchy) continue;\n",
+          "            Plugin.Logger.LogInfo($\"[标题状态] movie={view._movieComplete} start={view._startButton?.gameObject.activeInHierarchy} enabled={view._startButton?.interactable}\");\n",
+          "        }\n",
+          "    }\n",
+          "\n",
+          "    private void UnbindSkip()\n",
+          "    {\n",
+          "        if (_boundButton != null && _localClick != null && _boundButton.onClick?.Pointer == _localClick.Pointer)\n",
+          "            _boundButton.onClick = _originalClick;\n",
+          "        _boundButton = null;\n",
+          "        _localClick = _originalClick = null;\n",
+          "    }\n",
+          "\n",
+          "    private void BindSkip()\n",
+          "    {\n",
+          "        var scene = FindLiveTopScene();\n",
+          "        if (scene == null || scene._isEnd || !scene.gameObject.activeInHierarchy) return;\n",
+          "        var button = scene._topView?._buttonSkip;\n",
+          "        if (button == null || !button.gameObject.activeInHierarchy) return;\n",
+          "        if (_boundButton == button && _localClick != null && button.onClick?.Pointer == _localClick.Pointer) return;\n",
+          "        UnbindSkip();\n",
+          "        var local = new UnityEngine.UI.Button.ButtonClickedEvent();\n",
+          "        local.AddListener((UnityEngine.Events.UnityAction)(Action)OpenDialog);\n",
+          "        _originalClick = button.onClick;\n",
+          "        _boundButton = button;\n",
+          "        _localClick = local;\n",
+          "        button.onClick = local;\n",
+          "        Plugin.Logger.LogInfo(\"[离线跳过] 已绑定图标\");\n",
+          "    }\n",
+          "\n",
+          "    private void OpenDialog()\n",
+          "    {\n",
+          "        if (_open || _skipDialog || Patches.SkipDisplay.Current == null || ActiveSceneName() != \"Novel\") return;\n",
+          "        _skipDialog = true;\n",
+          "        InputGuard.Begin();\n",
+          "        Plugin.Logger.LogInfo($\"[离线跳过] 打开 {Patches.SkipDisplay.Current.k}\");\n",
+          "    }\n",
+          "\n",
+          "    private void EndDialog(bool skip)\n",
+          "    {\n",
+          "        _skipDialog = false;\n",
+          "        InputGuard.End();\n",
+          "        if (skip && ActiveSceneName() == \"Novel\") TriggerSkip();\n",
+          "    }\n",
+          "\n",
+          "    private void DrawDialog()\n",
+          "    {\n",
+          "        EnsureFonts();\n",
+          "        EnsureStyles();\n",
+          "        ApplyUiScale();\n",
+          "        var entry = Patches.SkipDisplay.Current;\n",
+          "        if (entry == null) { EndDialog(false); return; }\n",
+          "        float w = Math.Min(Screen.width - 24, S(680)), h = Math.Min(Screen.height - 24, S(386));\n",
+          "        float x = (Screen.width-w)/2, y = (Screen.height-h)/2;\n",
+          "        UiKit.Fill(new Rect(0,0,Screen.width,Screen.height),new Color(0,0,0,.62f));\n",
+          "        UiKit.Fill(new Rect(x,y,w,h),new Color(.12f,.105f,.09f,1));\n",
+          "        Text(new Rect(x+22,y+16,w-44,56),entry.DisplayTitle,_stDetailTitle,new Color(1,.8f,.48f));\n",
+          "        Text(new Rect(x+22,y+74,w-44,h-148),string.IsNullOrWhiteSpace(entry.dz) ? \"本段暂无概要\" : entry.dz,_stBody,Color.white);\n",
+          "        for (int i=0;i<2;i++)\n",
+          "        {\n",
+          "            var rect = new Rect(x+16+i*w/2,y+h-58,w/2-32,42);\n",
+          "            UiKit.Fill(rect,i==0 ? new Color(.29f,.26f,.23f) : new Color(.55f,.34f,.13f));\n",
+          "            CenterText(rect,i==0 ? \"取消\" : \"跳过本段\",_stTopTitle,S(18),Color.white);\n",
+          "            if (Clickable(rect)) { EndDialog(i==1); return; }\n",
+          "        }\n",
+          "    }\n",
+          "\n"
+        ]
+      ],
+      [
+        974,
+        974,
+        [
+          "        if (BattleProbe.Practice)\n",
+          "        {\n",
+          "            if (BattleProbe.PracticeGui != null)\n",
+          "            {\n",
+          "                EnsureFonts();\n",
+          "                Safe(\"演练界面\", () => BattleProbe.PracticeGui(_fSans));\n",
+          "            }\n",
+          "            return;\n",
+          "        }\n",
+          "        if (_skipDialog) { Safe(\"跳过确认\", DrawDialog); return; }\n"
+        ]
+      ],
+      [
+        1017,
+        1018,
+        [
+          "                Plugin.Logger.LogError($\"绘制[{section}]失败: {e}\");\n"
+        ]
+      ],
+      [
+        1904,
+        1905,
+        []
+      ]
+    ]
+  }
+}

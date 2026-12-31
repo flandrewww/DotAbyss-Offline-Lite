@@ -1,24 +1,34 @@
-# DotAbyss Offline Lite
+![DotAbyss Lite · 剧情回放 / 抽卡模拟 / 战斗演练](Docs/Skyline.png)
 
-Windows x64 单客户端离线剧情管理器，面向已通过 DMM 下载完整《ドットアビスX》资源的成年玩家。非官方项目，不提供游戏本体、剧情或账号。请遵守游戏条款与当地法律。
+# DotAbyss Offline Lite 2.0
 
-## 开始使用
+**[下载 Beta 1.2 安装器（Windows x64，18.1 MiB）](https://github.com/flandrewww/DotAbyss-Offline-Lite/releases/download/v2.0.0-beta.1.2/DotAbyssLite-2.0-beta1.2-Setup.exe)**　·　[发布说明](https://github.com/flandrewww/DotAbyss-Offline-Lite/releases/tag/v2.0.0-beta.1.2)　·　[SHA-256](SHA256SUMS.txt)　·　[常见问题](Docs/FAQ.md)
 
-1. 在本仓库的 **Releases** 中下载 `DotAbyss-Offline-Lite-1.0-RC1-win-x64.zip`。不要使用 GitHub 自动生成的 Source code 压缩包代替安装包。
-2. 先从 DMM 下载完整资源并退出游戏。将 ZIP 解压至官方游戏目录之外的短路径，预留至少 13 GB。阅读包内的使用说明和运行库许可。
-3. 打开 `DotAbyssLite.exe`，选择含 `ドットアビスX.exe` 的官方目录，点击「创建离线客户端」。首次安装和首次启动需要联网获取组件并在本机编译，可能需要数分钟。
-4. 通过管理器启动独立副本；正式版仍从 DMM 启动。F7 打开列表，F8 跳过本段，F10 切换 Live2D 马赛克显示效果。请勿同时启动两个版本。
+一个管理器，三个独立模式。支持 DMM《ドットアビスX》**X 版 1.21.0**。离线版只读使用已下载的正式游戏资源，请保留正式客户端和缓存。
 
-更新资源时，先在 DMM 完成下载并关闭游戏，再点击「同步最新资源」。仅保留一份离线客户端，不提供完整客户端回滚。本体指纹不符会停止安装或同步，请勿混用不同版本。游戏自身的 Unity 设置和部分本地数据可能共用。
+## 首次安装
 
-## 当前版本：v1.0.0-rc.1
+1. 在正式游戏内打开设置，使用 **「一括ダウンロード」一键下载全部资源**，完成后退出游戏。
+2. 运行上方的 `Setup.exe`，选择含 `ドットアビスX.exe` 的正式游戏目录。另选一个空的英文安装路径，如 `D:\DotAbyssLite2`，末级目录名须为 `DotAbyssLite2`，路径不要有空格。请预留 2.3 GiB。
+3. 阅读并接受许可，点击 **「安装、更新或修复」**。首次安装需联网获取约 59 MiB 组件。提示完成后打开安装目录中的 `DotAbyssLite.exe`，选择模式。首次启动会在本机编译插件，请耐心等待。
 
-已在开发机演练独立安装、索引生成、预览图解码及增量同步，并模拟验证启动路由。尚未确认其他电脑的首次游戏启动。Windows 程序未签名。详见 [使用说明](docs/使用说明.txt) 和 [版本记录](CHANGELOG.md)。
+| 模式 | 操作 |
+| --- | --- |
+| 剧情回放 | 标题页按 **F7** 搜索选段，**F8** 跳过本段。剧情中 **F10** 切换 Live2D 马赛克显示，默认关闭 |
+| 抽卡模拟 | **F8** 打开模拟界面，抽取和兑换使用本地存档 |
+| 战斗演练 | **F6** 打开演练面板，配置队伍、装备和关卡 |
 
-## 源码与依赖
+退出游戏后再切换模式。请勿同时运行正式版和离线版。
 
-`ui/` 为管理器源代码，`App/` 为安装、构建及资源处理模块。源码树不包含运行库或游戏文件。用 Microsoft.Net.Compilers.Toolset 4.8.0 的 .NET Framework 编译器设置 `LITE_CSC`，执行 `ui/build.cmd` 构建并自检界面。运行时需将程序与 `App/`、发行包中的 `Runtime/` 放在同一目录。运行库清单见 [NOTICE](docs/NOTICE.txt)。
+> [!IMPORTANT]
+> **请勿在离线客户端打开或保存设置。** 音量、帧率等请在正式客户端修改。两边偏好独立，修改不会自动同步到离线版。
 
-上游：[Luo-Lio/dotabyss](https://github.com/Luo-Lio/dotabyss/tree/20261012)、[BepInEx](https://github.com/BepInEx/BepInEx)、[Roslyn](https://github.com/dotnet/roslyn)。马赛克显示功能参考 [AbyssMod](https://github.com/s88037zz/AbyssMod/blob/master/AbyssMod/Patches/EnhancePatch.cs)。各组件遵循各自许可，未对上游作品作重新授权。
+## 升级与资源更新
 
-反馈时请说明版本、复现步骤及必要的报错行。不要上传客户端、账号数据、令牌、完整日志或个人路径。
+- **2.0 Beta 1 或 1.1**　关闭游戏和管理器，选择原安装位置，点击「安装、更新或修复」。无需卸载，保留本地存档。
+- **1.0 RC1**　使用上面的首次安装流程，选择新的空目录。旧版仍可在 [历史发布页](https://github.com/flandrewww/DotAbyss-Offline-Lite/releases/tag/v1.0.0-rc.1) 找到。
+- **正式游戏更新**　如需刷新离线数据，先在正式版完成一键下载，再用安装器原位置更新。若提示「当前资源清单未适配」，请[反馈报错截图](https://github.com/flandrewww/DotAbyss-Offline-Lite/issues/new?template=bug_report.md)，无需反复下载。
+
+[版本记录](CHANGELOG.md) · [构建与依赖](Docs/Build.md) · [运行库说明](Docs/NOTICE.txt)
+
+非官方项目，面向已自行安装游戏的成年玩家。安装器未签名，请核对校验值。项目不提供游戏本体、游戏素材、主表或账号。请遵守游戏条款及所在地法律。
